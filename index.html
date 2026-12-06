@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="ConnectFlow — Next-generation end-to-end encrypted messenger with Double Ratchet forward secrecy, anti-leak forensic watermarks, zero-internet offline mesh, 6-way HD calls, and India DPDP / GDPR compliance." />
+  <meta property="og:title" content="ConnectFlow — Private, Fast &amp; Unbreakable Messaging" />
+  <meta property="og:description" content="Signal-grade Double Ratchet encryption, Forensic Screen Watermarks, Disposable Burner Codes, Multi-Hop Offline Mesh, and 120 FPS local-first speed." />
+  <meta property="og:type" content="website" />
+  <title>ConnectFlow — Private, Fast &amp; Unbreakable Messaging</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Cpath d='M156 176c0-26.5 21.5-48 48-48h104c48.6 0 88 39.4 88 88s-39.4 88-88 88h-68l-56 48v-48h-8c-11 0-20-9-20-20V176z' fill='%23FFFFFF'/%3E%3Ccircle cx='236' cy='216' r='14' fill='%23059669'/%3E%3Ccircle cx='284' cy='216' r='14' fill='%23059669'/%3E%3Ccircle cx='332' cy='216' r='14' fill='%23059669'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true"><div id="scrollProgressBar" class="scroll-progress-bar"></div></div>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       GOOGLE AI STUDIO-STYLE BLUE APP INSTALL NOTIFICATION BAR
+       ========================================================================= -->
+  <div id="installToastBar" class="install-toast-bar" role="region" aria-label="Install ConnectFlow App Notification">
+    <div class="install-toast-inner">
+      <div class="install-app-meta">
+        <div class="app-icon-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7.5C5 5.84 6.34 4.5 8 4.5H15C18.31 4.5 21 7.19 21 10.5C21 13.81 18.31 16.5 15 16.5H11L7.5 19.5V16.5H7C5.9 16.5 5 15.6 5 14.5V7.5Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="install-text-group">
+          <div class="install-title-row">
+            <span class="install-title">Download ConnectFlow App for Android</span>
+            <span class="store-soon-pill">Play Store &amp; App Store Soon</span>
+          </div>
+          <div class="install-sub">Not listed on Play Store yet — install the official Android release directly &amp; support our upcoming store launch.</div>
+        </div>
+      </div>
+      <div class="install-actions">
+        <button id="topInstallBtn" class="btn-blue-install" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+          </svg>
+          Install App
+        </button>
+        <button id="dismissToastBtn" class="btn-icon-circle" type="button" title="Dismiss notification" aria-label="Dismiss install notification">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY GLASS NAVIGATION HEADER
+       ========================================================================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link">
+        <div class="app-icon-badge" style="width:35px;height:35px;border-radius:10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 7.5C5 5.84 6.34 4.5 8 4.5H15C18.31 4.5 21 7.19 21 10.5C21 13.81 18.31 16.5 15 16.5H11L7.5 19.5V16.5H7C5.9 16.5 5 15.6 5 14.5V7.5Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span>ConnectFlow</span>
+        <span class="brand-badge">v26.2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#features">Features</a>
+        <a href="#architecture">How It Works</a>
+        <a href="#compare">Compare</a>
+        <a href="#community-rules">Safety &amp; Ban Rules</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-cta-group">
+        <button class="btn-secondary" type="button" onclick="openReader('privacy')">Legal &amp; Privacy</button>
+        <button class="btn-primary" type="button" onclick="openInstallModal()">Get Started</button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#features">All 24 Features</a>
+      <a href="#architecture">Security Architecture</a>
+      <a href="#compare">Compare Messengers</a>
+      <a href="#community-rules">Account Safety &amp; Ban Rules</a>
+      <a href="#faq">Frequently Asked Questions</a>
+      <button type="button" onclick="openReader('privacy')">Open Legal &amp; Compliance Center</button>
+      <button type="button" class="btn-blue-install" onclick="openInstallModal()" style="border-radius:12px;">Install ConnectFlow App</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =======================================================================
+         HERO SECTION + 4-TAB INTERACTIVE LIVE PHONE SANDBOX
+         ======================================================================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>Double Ratchet E2EE • Multi-Hop Offline Mesh • 120 FPS Local-First</span>
+          </div>
+          <h1>
+            Private messaging engineered for <span class="gradient-text">zero leaks</span> and instant clarity.
+          </h1>
+          <p class="hero-lead">
+            ConnectFlow combines hardware-backed Double Ratchet encryption, anti-camera forensic screen watermarks, disposable burner codes, zero-internet offline mesh chat, and 6-way HD calls—with zero ads, zero trackers, and transparent community protection.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-blue-install" type="button" onclick="openInstallModal()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
+              </svg>
+              Install ConnectFlow App
+            </button>
+            <button class="btn-primary" type="button" onclick="openReader('security')">
+              Read Security Whitepaper
+            </button>
+            <button class="btn-secondary" type="button" onclick="openReader('safety')">
+              Safety &amp; Ban Policy
+            </button>
+          </div>
+
+          <div class="store-roadmap-note">
+            <span style="font-size:19px;" aria-hidden="true">📣</span>
+            <p>
+              <strong>Official Store Launch Notice:</strong> ConnectFlow is currently distributed directly for Android while we grow our community and scale infrastructure. If you search for ConnectFlow on Google Play Store or Apple App Store today, it will not appear yet—<strong>if we receive your support and backing, ConnectFlow will launch officially on Google Play Store and Apple App Store soon.</strong>
+            </p>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-val">AES-256</div>
+              <div class="metric-lbl">Double Ratchet</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">&lt;16ms</div>
+              <div class="metric-lbl">Local-First Open</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">0 Ads</div>
+              <div class="metric-lbl">Zero Trackers</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">Offline</div>
+              <div class="metric-lbl">4-Hop P2P Mesh</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Tab Interactive Live Sandbox -->
+        <div class="phone-stage reveal">
+          <div class="sandbox-tab-strip" role="tablist" aria-label="Interactive Phone Preview Modes">
+            <button type="button" class="sandbox-tab active" onclick="switchSandboxTab('chat', this)">💬 Anti-Leak Chat</button>
+            <button type="button" class="sandbox-tab" onclick="switchSandboxTab('mesh', this)">📡 Offline Mesh</button>
+            <button type="button" class="sandbox-tab" onclick="switchSandboxTab('focus', this)">🎯 Focus &amp; Pulse</button>
+            <button type="button" class="sandbox-tab" onclick="switchSandboxTab('crypto', this)">🔐 Crypto Lab</button>
+          </div>
+
+          <div class="phone-frame">
+            <div class="pulse-bar-demo">
+              <span id="pulseBarDemoText">● ConnectFlow Pulse • Double Ratchet Active</span>
+              <span style="opacity:0.85;">120 FPS</span>
+            </div>
+
+            <div class="phone-header">
+              <div class="peer-info">
+                <div class="aura-avatar"><div class="aura-avatar-inner">AR</div></div>
+                <div>
+                  <div style="font-size:14px;font-weight:850;display:flex;align-items:center;gap:5px;">
+                    <span>Aarav Rao</span>
+                    <span style="color:#2563EB;font-size:13px;" title="Verified Profile">✔</span>
+                  </div>
+                  <div style="font-size:11px;color:#059669;font-weight:700;">● Safety Number Verified</div>
+                </div>
+              </div>
+              <div class="streak-pill">🔥 14d Streak</div>
+            </div>
+
+            <!-- TAB 1: Interactive Anti-Leak Chat -->
+            <div id="sandbox-chat" class="sandbox-panel active">
+              <div id="watermarkOverlay" class="watermark-overlay">
+                <span>@viewer_id • PROTECTED MODE • CONNECTFLOW</span>
+                <span>@viewer_id • ANTI-CAMERA SHIELD • CONNECTFLOW</span>
+                <span>@viewer_id • TRACEABLE OVERLAY • CONNECTFLOW</span>
+              </div>
+
+              <div class="chat-bubble bubble-in">
+                Rub the metallic foil card below with your finger or cursor, or toggle the Forensic Watermark!
+                <span class="bubble-meta">08:40 AM • E2EE</span>
+              </div>
+
+              <div class="scratch-box">
+                <div style="font-size:13px;font-weight:850;color:#059669;">🎉 VIP Pass Revealed: CF-VIP-2026</div>
+                <div style="font-size:11px;color:#475569;margin-top:2px;">Scratch-Off Spoiler Foil • Zero-Lag Canvas</div>
+                <canvas id="scratchCanvas"></canvas>
+              </div>
+
+              <div class="capsule-card">
+                <div>
+                  <div style="font-size:12px;font-weight:850;color:#92400E;">⏳ Sealed Time-Capsule</div>
+                  <div style="font-size:11px;color:#B45309;" id="capsuleCountdown">Unlocks in 02h 14m 59s</div>
+                </div>
+                <span style="font-size:10.5px;font-weight:850;padding:4px 9px;border-radius:999px;background:#FDE68A;color:#92400E;">SEALED</span>
+              </div>
+
+              <div class="chat-bubble bubble-out" id="burnerSampleBubble">
+                Burner Alias Active: Guest-4821 (Zero Phone Exposed)
+                <span class="bubble-meta">08:41 AM • ✓✓</span>
+              </div>
+
+              <div class="undo-row">
+                <span id="undoStatusText" style="color:var(--text-secondary);font-weight:600;">Test 10-second radial Undo Send</span>
+                <button id="undoActionBtn" type="button" class="demo-chip" onclick="recallDemoMessage()" style="display:none;background:#FFF1F2;color:#E11D48;border-color:#FECDD3;">Undo Now</button>
+              </div>
+            </div>
+
+            <!-- TAB 2: Multi-Hop Offline Mesh -->
+            <div id="sandbox-mesh" class="sandbox-panel">
+              <div style="text-align:center;">
+                <span class="store-soon-pill" style="background:var(--emerald-soft);color:var(--emerald-dark);border-color:var(--emerald-border);">Zero SIM • Zero Wi-Fi Router</span>
+              </div>
+              <div class="mesh-radar">
+                <div style="text-align:center;">
+                  <div style="font-size:26px;">📡</div>
+                  <div style="font-size:11px;font-weight:850;color:var(--emerald-dark);">MESH ACTIVE</div>
+                </div>
+              </div>
+              <div class="mesh-node">
+                <span><strong>Node A (You)</strong> → Bluetooth LE</span>
+                <span class="badge-yes">AES-256</span>
+              </div>
+              <div class="mesh-node">
+                <span><strong>Node B (Relay)</strong> → Wi-Fi Direct</span>
+                <span class="badge-yes">TTL 4 Hops</span>
+              </div>
+              <div id="meshHopLog" style="font-size:12px;color:var(--text-secondary);background:#FFFFFF;padding:11px;border-radius:12px;border:1px solid var(--border-light);">
+                Tap "Simulate Offline Relay" below to watch a loop-free encrypted packet hop across nearby devices with zero internet.
+              </div>
+              <button type="button" class="btn-primary" style="width:100%;" onclick="simulateMeshHop()">Simulate Offline Relay Packet</button>
+            </div>
+
+            <!-- TAB 3: Focus Profiles & Pulse Bar -->
+            <div id="sandbox-focus" class="sandbox-panel">
+              <div style="font-size:13px;font-weight:800;color:var(--text-primary);">Switch 1-Tap Focus Profile:</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="demo-chip focus-demo-btn active" onclick="setDemoFocusProfile('OFF', this)">☀️ Normal Mode</button>
+                <button type="button" class="demo-chip focus-demo-btn" onclick="setDemoFocusProfile('STUDY', this)">📚 Study Focus</button>
+                <button type="button" class="demo-chip focus-demo-btn" onclick="setDemoFocusProfile('WORK', this)">💼 Work Focus</button>
+                <button type="button" class="demo-chip focus-demo-btn" onclick="setDemoFocusProfile('STEALTH', this)">🕶️ Stealth Mode</button>
+              </div>
+              <div id="focusModeSummary" style="background:#FFFFFF;padding:14px;border-radius:16px;border:1px solid var(--border-light);font-size:13px;color:var(--text-secondary);">
+                Normal mode: all notifications, channels, and group previews visible.
+              </div>
+              <div style="background:#FFFFFF;padding:14px;border-radius:16px;border:1px solid var(--border-light);font-size:12.5px;color:var(--text-secondary);">
+                <strong>Also synced with Home-Screen Widgets:</strong> Toggle Focus Profiles right from your Android wallpaper using Jetpack Glance widgets without opening the app.
+              </div>
+            </div>
+
+            <!-- TAB 4: Live Web Worker Crypto Lab -->
+            <div id="sandbox-crypto" class="sandbox-panel">
+              <div style="font-size:12.5px;font-weight:800;color:var(--text-primary);">Live 60-Digit Safety Number Generator (Web Worker)</div>
+              <input id="cryptoPeerA" class="crypto-input" type="text" value="@your_handle" aria-label="First handle" oninput="runCryptoSafetyDemo()" />
+              <input id="cryptoPeerB" class="crypto-input" type="text" value="@aarav_rao" aria-label="Second handle" oninput="runCryptoSafetyDemo()" />
+              <div id="safetyNumberDisplay" class="safety-number-grid">Computing off-main-thread...</div>
+              <div id="safetyWorkerMeta" style="font-size:11.5px;color:var(--text-muted);text-align:center;">Runs inside worker.js using browser Web Crypto SHA-256</div>
+              <button type="button" class="btn-secondary" style="width:100%;" onclick="runCryptoSafetyDemo()">Recompute Cryptographic Digest</button>
+            </div>
+
+            <div class="phone-controls">
+              <button type="button" class="demo-chip" id="toggleWatermarkBtn" onclick="toggleDemoWatermark()">🛡️ Watermark</button>
+              <button type="button" class="demo-chip" onclick="resetScratchFoil()">✨ Reset Foil</button>
+              <button type="button" class="demo-chip" onclick="generateSampleBurner()">🔥 Burner Code</button>
+              <button type="button" class="demo-chip" onclick="triggerUndoDemo()">↩️ Test 10s Undo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TRUST & REGULATORY COMPLIANCE STRIP
+         ======================================================================= -->
+    <div class="trust-strip">
+      <div class="container trust-strip-grid">
+        <span class="trust-pill">🔐 Hardware Keystore Double Ratchet</span>
+        <span class="trust-pill">🇮🇳 India DPDP Act 2023 &amp; IT Rules 2021 Aligned</span>
+        <span class="trust-pill">🇪🇺 GDPR &amp; CCPA Data Minimization</span>
+        <span class="trust-pill">🚫 Zero Ads • Zero Data Brokers</span>
+        <span class="trust-pill">📡 Multi-Hop Zero-Internet Mesh</span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         COMPLETE 24-FEATURE SEARCHABLE & FILTERABLE CATALOG
+         ======================================================================= -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow-pill">Complete Public Feature Architecture (24 Core Systems)</div>
+          <h2>Every feature engineered with purpose—nothing gimmicky, nothing hidden.</h2>
+          <p>
+            Search or filter every user-facing capability inside ConnectFlow, from cryptographic anti-leak shields and zero-internet mesh to creator Audio Spaces and home-screen widgets.
+          </p>
+        </div>
+
+        <div class="catalog-controls reveal">
+          <div class="feature-search-wrap">
+            <span class="search-icon-abs" aria-hidden="true">🔍</span>
+            <input id="featureSearchInput" class="feature-search-input" type="search" placeholder="Search any feature (e.g., watermark, burner, mesh, quiz, widget)..." aria-label="Search ConnectFlow features" />
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Feature Categories">
+            <button class="filter-tab active" type="button" onclick="filterFeatures('all', this)">All Systems (24)</button>
+            <button class="filter-tab" type="button" onclick="filterFeatures('privacy', this)">Anti-Leak &amp; Crypto (6)</button>
+            <button class="filter-tab" type="button" onclick="filterFeatures('messaging', this)">Smart Messaging (6)</button>
+            <button class="filter-tab" type="button" onclick="filterFeatures('ecosystem', this)">Mesh, 120 FPS &amp; Android (6)</button>
+            <button class="filter-tab" type="button" onclick="filterFeatures('social', this)">Calls, Spaces &amp; Reels (4)</button>
+            <button class="filter-tab" type="button" onclick="filterFeatures('ai', this)">Privacy-First AI (2)</button>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="featureBentoGrid">
+          
+      <article class="feature-card reveal" data-cat="privacy">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🔐</div>
+          <span class="card-tag">Cryptography</span>
+        </div>
+        <h3>Signal-Grade Double Ratchet E2EE</h3>
+        <p>Every single message derives a fresh, single-use 256-bit AES-GCM key via HKDF-SHA256 and ephemeral ECDH rotation—delivering true forward secrecy and automatic break-in recovery.</p>
+        <ul class="feature-bullets"><li>Hardware-backed Android Keystore identity keys</li><li>Immediate single-use key zeroization after decryption</li><li>O(1) Group Sender-Key ratchet for instant group crypto</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="privacy">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🔢</div>
+          <span class="card-tag">Identity Verification</span>
+        </div>
+        <h3>60-Digit QR Safety Numbers & Key Alerts</h3>
+        <p>Verify that your private conversation has zero interception by scanning a 60-digit deterministic Safety Number QR code—with automatic inline warnings if a peer switches devices.</p>
+        <ul class="feature-bullets"><li>Deterministic SHA-512 peer key fingerprint</li><li>In-chat 'Security Code Changed' banner alerts</li><li>1-tap QR scan or manual 60-digit comparison</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="privacy">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🛡️</div>
+          <span class="card-tag">Anti-Camera Leak</span>
+        </div>
+        <h3>Dynamic Forensic Screen Watermarks</h3>
+        <p>When Protected Mode is turned on in sensitive chats or VIP channels, ConnectFlow blocks screenshots and overlays a subtle diagonal watermark bearing the viewer's handle and timestamp.</p>
+        <ul class="feature-bullets"><li>Hardware FLAG_SECURE screenshot & recording block</li><li>Traceable viewer watermark deters second-phone cameras</li><li>View-Once photos with immediate payload purge</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="privacy">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🔥</div>
+          <span class="card-tag">Zero-Identity Chat</span>
+        </div>
+        <h3>Disposable 'Burner' Chat Codes</h3>
+        <p>Create a temporary 24-hour or single-use invite code (CF-TEMP-XXXX) to chat or call with someone new without revealing your real phone number, email, or permanent @username.</p>
+        <ul class="feature-bullets"><li>Automatic isolated Guest alias identity</li><li>1-tap 'Burn Chat Now' erases both sides instantly</li><li>Zero permanent contact list footprint</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="privacy">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">👻</div>
+          <span class="card-tag">Stealth Reading</span>
+        </div>
+        <h3>Ghost Read Mode (Reply-Triggered Ticks)</h3>
+        <p>Read incoming messages and view 24-hour Status Reels completely invisibly—your blue read receipt only dispatches the exact second you begin typing a reply.</p>
+        <ul class="feature-bullets"><li>Independent Last Seen & Online Status visibility</li><li>Hide typing indicators whenever needed</li><li>Zero pressure to answer immediately</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="privacy">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🚨</div>
+          <span class="card-tag">Duress Defense</span>
+        </div>
+        <h3>Flip-to-Lock Panic, Vault & Emergency Wipe PIN</h3>
+        <p>Protect private chats behind biometric authentication, a plausible Decoy Vault PIN, a flip-phone-face-down instant panic screen, and an optional Emergency Wipe PIN.</p>
+        <ul class="feature-bullets"><li>Accelerometer + proximity face-down auto-lock</li><li>Decoy Notes/Calculator disguise mode</li><li>Emergency Wipe PIN purges local vault & cache silently</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="messaging">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">✨</div>
+          <span class="card-tag">Interactive Foil</span>
+        </div>
+        <h3>Scratch-Off Spoiler & Secret Foil Cards</h3>
+        <p>Wrap surprises, exam scores, or hidden photos inside shimmering metallic spoiler foil—recipients physically rub their finger across the screen to scratch it away.</p>
+        <ul class="feature-bullets"><li>Works on text (||secret||) and private photos</li><li>Hardware-accelerated 120 FPS particle canvas</li><li>Fun, tactile reveal for birthdays & announcements</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="messaging">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">⏳</div>
+          <span class="card-tag">Future Delivery</span>
+        </div>
+        <h3>Sealed 'Time-Capsule' Messages</h3>
+        <p>Lock encrypted text, photos, or voice notes inside a glowing countdown capsule that stays sealed in the chat until a specific future date and time.</p>
+        <ul class="feature-bullets"><li>Live countdown timer inside the chat bubble</li><li>Perfect for birthdays, results & anniversaries</li><li>Scheduled voice notes, photos & group polls</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="messaging">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">↩️</div>
+          <span class="card-tag">Mistake-Proof</span>
+        </div>
+        <h3>10-Second Radial 'Undo Send' Ring</h3>
+        <p>Sent to the wrong chat or spotted a typo? Tap the sleek 10-second circular recall ring right beside your message to pull it back cleanly before notifications settle.</p>
+        <ul class="feature-bullets"><li>10-second instant recall window</li><li>15-minute encrypted message editing support</li><li>Delete for self or unsend for everyone</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="messaging">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">📍</div>
+          <span class="card-tag">Geo-Fenced Secrets</span>
+        </div>
+        <h3>GPS 'Dead-Drop' Geo-Locked Envelopes</h3>
+        <p>Anchor a secret encrypted message or photo to a real-world coordinate (100m radius). The envelope stays locked until the recipient physically arrives at that location.</p>
+        <ul class="feature-bullets"><li>Live radar distance indicator inside chat</li><li>Automatic unlock within 100-meter radius</li><li>Opt-in live location sharing with expiry timers</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="messaging">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🧩</div>
+          <span class="card-tag">In-Chat Mini-Apps</span>
+        </div>
+        <h3>Split-Bill, Event RSVP & Live Group Quiz</h3>
+        <p>Run real interactive utilities right inside conversation bubbles without opening external apps—live-synced for every participant in the chat.</p>
+        <ul class="feature-bullets"><li>Split-Bill Calculator auto-computes who owes whom</li><li>Event RSVP card with 1-tap Add to Calendar</li><li>Timed Group Trivia Quiz with live leaderboard</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="messaging">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🎆</div>
+          <span class="card-tag">Expressive Flair</span>
+        </div>
+        <h3>Full-Screen Particle Effects & Haptic Pulse</h3>
+        <p>Send messages with Confetti Burst, Neon Lasers, Fireworks, Spotlight, or Echo Slam overlays—plus send real-time 'Tap-Morse' vibration pulses in 1-to-1 chats.</p>
+        <ul class="feature-bullets"><li>Hardware-accelerated GPU particle renderer</li><li>Replay Effect chip directly under bubbles</li><li>Custom bubble skins & frosted glassmorphism</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ecosystem">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">📡</div>
+          <span class="card-tag">Zero-Internet P2P</span>
+        </div>
+        <h3>Multi-Hop Offline Bluetooth & Wi-Fi Mesh</h3>
+        <p>Chat across campuses, events, trains, or zero-signal zones without cellular data or Wi-Fi routers using encrypted multi-hop Bluetooth & Wi-Fi Direct relay.</p>
+        <ul class="feature-bullets"><li>Store-and-forward packet routing up to 4 hops</li><li>Automatic deduplication prevents packet loops</li><li>Pre-flight Bluetooth & Location hardware checks</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ecosystem">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <span class="card-tag">120 FPS Engine</span>
+        </div>
+        <h3>Local-First SQLite Architecture & Delta Sync</h3>
+        <p>Your chats render from an indexed local Room SQLite database in under 16 milliseconds with optimistic instant sending, LRU WebP caching, and battery-saving lifecycle listeners.</p>
+        <ul class="feature-bullets"><li>0ms cold-start cached chat loading</li><li>Off-main-thread decryption & RGB_565 image cache</li><li>Lifecycle-paused listeners for ultra-low battery drain</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ecosystem">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">💻</div>
+          <span class="card-tag">Multi-Device</span>
+        </div>
+        <h3>Up to 4 Linked Companion Devices</h3>
+        <p>Pair up to 4 active devices using QR or 8-character pairing codes (CF-LINK-XXXXXXXX), with independent per-device encryption keys and instant remote sign-out.</p>
+        <ul class="feature-bullets"><li>Real-time read receipt, folder & star sync</li><li>Per-device key wrapping for full E2EE</li><li>1-tap remote revocation for lost devices</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ecosystem">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🖼️</div>
+          <span class="card-tag">Home-Screen Native</span>
+        </div>
+        <h3>Jetpack Glance Live Home-Screen Widgets</h3>
+        <p>Pin your Best-Friend Live Pulse Widget (2x2 & 4x2) or Unread & Focus Summary Widget right onto your Android home screen for instant glanceable updates.</p>
+        <ul class="feature-bullets"><li>Live online dot, mood ribbon & friendship streak</li><li>1-tap Focus Profile toggles from wallpaper</li><li>Long-press launcher quick-chat shortcuts</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ecosystem">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🎨</div>
+          <span class="card-tag">Personalization</span>
+        </div>
+        <h3>4 Dynamic Launcher Icons & Theme Studio</h3>
+        <p>Swap ConnectFlow's home-screen app icon between Obsidian Emerald, Royal Gold, AMOLED Stealth, and Cyber Cyan—paired with 6 full app themes and custom chat wallpapers.</p>
+        <ul class="feature-bullets"><li>Zero-reinstall Android activity-alias icon switcher</li><li>AMOLED Stealth battery-saving black mode</li><li>Custom chat folders & collapsible media strip</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ecosystem">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">📁</div>
+          <span class="card-tag">Android Native</span>
+        </div>
+        <h3>HD WebP Media, Documents & .cfbackup Exports</h3>
+        <p>Send crisp HD WebP photos, PDF/DOCX/ZIP documents, share directly from Gallery/Chrome via Android Share Sheet, reply inline from notifications, and export encrypted backups.</p>
+        <ul class="feature-bullets"><li>Content-addressed deduplication saves 90%+ data</li><li>Direct Reply from Android notification shade</li><li>Password-encrypted local .cfbackup export/restore</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="social">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🎥</div>
+          <span class="card-tag">Encrypted WebRTC</span>
+        </div>
+        <h3>6-Way HD Video Calls & Android System PiP</h3>
+        <p>Run encrypted 1-to-1 and 6-participant group voice/video calls with active speaker glow, live network quality bars, hardware noise suppression, and floating System PiP.</p>
+        <ul class="feature-bullets"><li>Adaptive 2x2 / 2x3 mesh video grid</li><li>Continue video calls over other Android apps</li><li>Shareable call invite links & Raise-to-Ear audio</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="social">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🗣️</div>
+          <span class="card-tag">Break Language Barriers</span>
+        </div>
+        <h3>Live Bilingual Call Captions & Post-Call Recap</h3>
+        <p>Turn on live translated subtitles during voice or video calls so speakers of different languages (such as Hindi and English) communicate effortlessly, plus save an encrypted recap.</p>
+        <ul class="feature-bullets"><li>Real-time floating subtitle pill during calls</li><li>Encrypted post-call summary & action items</li><li>Strictly opt-in with on-device privacy controls</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="social">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🎙️</div>
+          <span class="card-tag">Live Audio Rooms</span>
+        </div>
+        <h3>Drop-In Audio Spaces & VIP Pass Channels</h3>
+        <p>Host live Drop-In Audio Stages inside channels and groups with a Speaker Podium and 'Raise Hand' queue, or lock exclusive creator channels behind redeemable VIP Access Passes.</p>
+        <ul class="feature-bullets"><li>Docked mini-bar lets listeners browse chats live</li><li>Recurring scheduled broadcasts & reach analytics</li><li>Verified Blue Tick & Official Account badges</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="social">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">📱</div>
+          <span class="card-tag">Creator Stories</span>
+        </div>
+        <h3>Vertical Status Reels, Polls & Dual-Camera Snap</h3>
+        <p>Swipe through full-screen 24-hour Status Reels packed with live 2-option poll stickers, anonymous Q&A boxes, animated Aura Rings, and simultaneous Front+Back Dual Snaps.</p>
+        <ul class="feature-bullets"><li>1-tap Repost to My Status & Creator Insights</li><li>Live Collaborative Whiteboard inside any chat</li><li>Synced YouTube Co-Watch mini-player in chat</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ai">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🧠</div>
+          <span class="card-tag">Semantic Search</span>
+        </div>
+        <h3>'Ask My Chats' Local AI Memory Assistant</h3>
+        <p>Ask natural questions across your local decrypted history—like 'What time did we agree to meet?' or 'Find the PDF Rahul sent'—and jump straight to the exact bubble.</p>
+        <ul class="feature-bullets"><li>Fast local Room keyword & date pre-filtering</li><li>Automatic on-device PII redaction before cloud AI</li><li>1-tap jump links to original message bubbles</li></ul>
+      </article>
+      <article class="feature-card reveal" data-cat="ai">
+        <div class="card-top-row">
+          <div class="card-icon" aria-hidden="true">🛡️</div>
+          <span class="card-tag">Smart Protection</span>
+        </div>
+        <h3>Voice TL;DR, Auto-Secretary & Deep X-Ray Shield</h3>
+        <p>Condense long voice notes into 2 crisp bullets, enable AI Auto-Secretary while studying or driving, and run Deep X-Ray Scam Checks (0–100 Trust Score) on suspicious forwards.</p>
+        <ul class="feature-bullets"><li>Flags fake KYC, OTP traps & spoofed domains</li><li>1-tap Focus Profiles (Study / Work / Stealth)</li><li>In-app draggable Floating Mini-Chat bubble</li></ul>
+      </article>
+        </div>
+
+        <div id="featureEmptyState" style="display:none;text-align:center;padding:36px;color:var(--text-muted);font-weight:700;">
+          No features matched that search term. Try clearing your filter or searching "encryption", "mesh", or "calls".
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4-STEP SECURITY & PERFORMANCE ARCHITECTURE TIMELINE
+         ======================================================================= -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow-pill">How ConnectFlow Protects Every Byte</div>
+          <h2>Built local-first, encrypted end-to-end, and hardened against real-world leaks.</h2>
+          <p>A clear look at how every message travels from your keyboard to your recipient's screen without exposing plaintext to intermediaries.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num">01</div>
+            <h3 style="font-size:17px;font-weight:850;margin-bottom:8px;">Hardware Key Generation</h3>
+            <p style="font-size:14px;color:var(--text-secondary);">Your device creates an unexportable EC identity key inside Android Keystore and publishes only your public PreKey bundle.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">02</div>
+            <h3 style="font-size:17px;font-weight:850;margin-bottom:8px;">Optimistic Local Write (&lt;5ms)</h3>
+            <p style="font-size:14px;color:var(--text-secondary);">Messages save immediately into your encrypted local Room database so the chat screen updates instantly at 120 FPS.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">03</div>
+            <h3 style="font-size:17px;font-weight:850;margin-bottom:8px;">Double Ratchet Transit</h3>
+            <p style="font-size:14px;color:var(--text-secondary);">Each payload is sealed with a fresh single-use 256-bit AES-GCM key wrapped per linked device—or relayed over Offline P2P Mesh.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">04</div>
+            <h3 style="font-size:17px;font-weight:850;margin-bottom:8px;">Anti-Leak Screen Shield</h3>
+            <p style="font-size:14px;color:var(--text-secondary);">Protected Mode blocks screenshots and adds a forensic viewer watermark; disappearing timers and Burn Now purge history cleanly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TRANSPARENT COMPARISON MATRIX
+         ======================================================================= -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow-pill">Honest Feature Comparison</div>
+          <h2>How ConnectFlow compares to conventional messaging apps.</h2>
+          <p>Focused specifically on user privacy, anti-leak controls, offline resilience, and modern interactive chat tools.</p>
+        </div>
+
+        <div class="table-scroll reveal">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ConnectFlow (v26.2)</th>
+                <th>Standard Mainstream Messengers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Default Double Ratchet End-to-End Encryption</strong></td>
+                <td><span class="badge-yes">Included by Default</span></td>
+                <td><span class="badge-limited">Varies (often off in cloud/group chats)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Dynamic Forensic Screen Watermark (Anti-Camera)</strong></td>
+                <td><span class="badge-yes">Built-In Protected Mode</span></td>
+                <td><span class="badge-no">Not Available</span></td>
+              </tr>
+              <tr>
+                <td><strong>Disposable Burner Chat Codes (No Phone Exposed)</strong></td>
+                <td><span class="badge-yes">CF-TEMP-XXXX + 1-Tap Burn</span></td>
+                <td><span class="badge-no">Phone Number Usually Required</span></td>
+              </tr>
+              <tr>
+                <td><strong>Zero-Internet Multi-Hop Offline Mesh Chat</strong></td>
+                <td><span class="badge-yes">Bluetooth + Wi-Fi Direct (4 Hops)</span></td>
+                <td><span class="badge-no">Requires Active Internet</span></td>
+              </tr>
+              <tr>
+                <td><strong>Ghost Read Mode (Reply-Triggered Blue Ticks)</strong></td>
+                <td><span class="badge-yes">Built-In Toggle</span></td>
+                <td><span class="badge-no">All-or-Nothing Only</span></td>
+              </tr>
+              <tr>
+                <td><strong>Flip-to-Lock Panic Decoy &amp; Emergency Wipe PIN</strong></td>
+                <td><span class="badge-yes">Full Duress Suite</span></td>
+                <td><span class="badge-limited">Basic App Lock Only</span></td>
+              </tr>
+              <tr>
+                <td><strong>In-Chat Mini-Apps (Split-Bill, RSVP, Trivia Quiz)</strong></td>
+                <td><span class="badge-yes">Native Live Cards</span></td>
+                <td><span class="badge-limited">Basic Polls Only</span></td>
+              </tr>
+              <tr>
+                <td><strong>Scratch-Off Spoilers, Time-Capsules &amp; GPS Dead-Drops</strong></td>
+                <td><span class="badge-yes">All Included Free</span></td>
+                <td><span class="badge-no">Not Available</span></td>
+              </tr>
+              <tr>
+                <td><strong>Advertising, Behavioral Profiling &amp; Data Brokers</strong></td>
+                <td><span class="badge-yes">Zero Ads &amp; Zero Trackers</span></td>
+                <td><span class="badge-limited">Extensive Metadata Harvesting</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         COMMUNITY RULES, CAUTION NOTICES & 4-LEVEL BAN ENFORCEMENT MATRIX
+         ======================================================================= -->
+    <section id="community-rules" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow-pill" style="background:var(--rose-soft);border-color:var(--rose-border);color:var(--rose);">Account Safety, Caution &amp; Ban Policy</div>
+          <h2>Clear rules in plain language—so you always know where you stand.</h2>
+          <p>
+            ConnectFlow is protected by automated abuse-detection safeguards and a dedicated Trust &amp; Safety team. Below is exactly what you can do, what is prohibited, and the exact consequence for every violation.
+          </p>
+        </div>
+
+        <div class="rules-two-col reveal">
+          <div class="rule-panel allowed">
+            <h3><span style="color:#059669;">●</span> What You Can Do on ConnectFlow</h3>
+            <ul class="rule-list">
+              <li><strong>Private 1-to-1 &amp; Group Messaging:</strong> Run encrypted personal, family, college, and team conversations up to 50 members per group.</li>
+              <li><strong>Username &amp; Burner Privacy:</strong> Connect via <code>@username</code> or temporary Burner Codes without ever exposing your personal phone number.</li>
+              <li><strong>Creator Channels &amp; Audio Spaces:</strong> Publish original updates, host live Audio Stages, run polls/Q&amp;A reels, and offer VIP Access Passes honestly.</li>
+              <li><strong>Offline Mesh Communication:</strong> Relay encrypted messages across nearby phones when traveling or in zero-signal areas.</li>
+              <li><strong>Local Backups &amp; Multi-Device:</strong> Sync up to 4 personal devices and export encrypted <code>.cfbackup</code> archives anytime.</li>
+              <li><strong>Safety Reporting:</strong> Block abusive contacts in 1 tap and submit structured reports for Trust &amp; Safety review.</li>
+            </ul>
+          </div>
+
+          <div class="rule-panel prohibited">
+            <h3><span style="color:#E11D48;">●</span> What Is Strictly Prohibited (Triggers Account Action)</h3>
+            <ul class="rule-list">
+              <li><strong>Spam &amp; Mass Unsolicited Messaging:</strong> Flooding groups, bulk-creating unsolicited chats, or running automated scraping scripts.</li>
+              <li><strong>Financial Fraud, OTP &amp; KYC Phishing:</strong> Sharing fake bank/UPI links, deceptive giveaway traps, crypto/job scams, or malicious APKs.</li>
+              <li><strong>Impersonation &amp; Fake Official Accounts:</strong> Pretending to be another person, verified creator, government official, or ConnectFlow team member.</li>
+              <li><strong>Harassment, Threats &amp; Hate Speech:</strong> Targeted bullying, violent threats, stalking across burner codes, or hateful abuse.</li>
+              <li><strong>Non-Consensual Media &amp; Doxxing:</strong> Sharing private intimate photos without consent or leaking personal IDs, phone numbers, or home addresses.</li>
+              <li><strong>Illegal Content &amp; Security Tampering:</strong> Zero tolerance for child exploitation (CSAM), illegal activity, or attempting to bypass platform security rules.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="enforcement-grid reveal">
+          <div class="tier-card">
+            <span class="tier-badge tier-caution">Level 1 • Caution Notice</span>
+            <h4 style="font-size:17px;font-weight:850;">Warning &amp; Content Removal</h4>
+            <p style="font-size:13.5px;color:var(--text-secondary);">Issued for minor, first-time community guideline breaches with no severe harm.</p>
+            <div class="tier-triggers">
+              <strong>Triggers:</strong> Unsolicited promotional links in public groups or mild disruptive behavior.<br/>
+              <strong>Result:</strong> Flagged public post removed + official Caution Notice logged on account.
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-badge tier-temp">Level 2 • Temp Suspension</span>
+            <h4 style="font-size:17px;font-weight:850;">24-Hour to 7-Day Freeze</h4>
+            <p style="font-size:13.5px;color:var(--text-secondary);">Issued when cautions are ignored or moderate spam/harassment is confirmed.</p>
+            <div class="tier-triggers">
+              <strong>Triggers:</strong> Repeat spam after caution, abusive language, bypassing group slow-mode.<br/>
+              <strong>Result:</strong> Sending messages, calling, and creating groups paused until exact expiry timestamp.
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-badge tier-restrict">Level 3 • Extended Lock</span>
+            <h4 style="font-size:17px;font-weight:850;">Up to 30-Day Restriction</h4>
+            <p style="font-size:13.5px;color:var(--text-secondary);">Issued for repeated community disruption or abusive public channel/group behavior.</p>
+            <div class="tier-triggers">
+              <strong>Triggers:</strong> Repeated group/channel abuse, coordinated false reporting, severe harassment.<br/>
+              <strong>Result:</strong> Public directory listing, channel broadcasting, and Audio Space hosting locked up to 30 days.
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-badge tier-perm">Level 4 • Permanent Ban</span>
+            <h4 style="font-size:17px;font-weight:850;">Permanent Account Removal</h4>
+            <p style="font-size:13.5px;color:var(--text-secondary);">Immediate, irreversible ban for severe harm, fraud, or repeated post-suspension violations.</p>
+            <div class="tier-triggers">
+              <strong>Triggers:</strong> OTP/KYC scams, verified impersonation, non-consensual intimate media, illegal/CSAM content.<br/>
+              <strong>Result:</strong> Permanent account &amp; access revocation; statutory reporting where mandated by law.
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;" class="reveal">
+          <button class="btn-primary" type="button" onclick="openReader('safety')">Read Full Violation-to-Penalty Table</button>
+          <button class="btn-secondary" type="button" onclick="openReader('contact')">File a Safety Appeal or Grievance</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         INTERACTIVE FAQ ACCORDION (16 REAL QUESTIONS)
+         ======================================================================= -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow-pill">Frequently Asked Questions</div>
+          <h2>Direct answers to every question users ask.</h2>
+          <p>Tap any question below for a clear, straightforward explanation—no legal jargon or hidden fine print.</p>
+        </div>
+
+        <div class="faq-grid">
+          
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+          <span>Why is ConnectFlow not showing on Google Play Store or Apple App Store yet?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-1" class="faq-answer">We are releasing ConnectFlow directly for Android early adopters first so we can polish performance, scale server capacity cleanly, and complete official store verification. With your downloads and community support, we will publish on Google Play Store first and Apple App Store shortly after.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+          <span>Is the direct Android APK safe to install?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-2" class="faq-answer">Yes. Always download ConnectFlow exclusively from our official website or official GitHub release repository. Every APK is cryptographically signed, uses zero third-party ad trackers, and runs strictly with the permissions you explicitly grant.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+          <span>Can ConnectFlow staff or anyone else read my private messages?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-3" class="faq-answer">No. Private 1-to-1 and group chats use Signal-grade Double Ratchet end-to-end encryption (HKDF-SHA256 + ECDH + AES-256-GCM) with keys stored in your phone's hardware keystore. Plaintext messages are never readable on our servers.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+          <span>What happens if someone violates the Community Guidelines?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-4" class="faq-answer">Verified violations follow a transparent 4-level enforcement ladder: Level 1 Official Caution & content removal for minor first-time issues; Level 2 Temporary Suspension (24h–7d) for repeated spam or harassment; Level 3 Extended Feature Restriction (up to 30d); and Level 4 Permanent Ban for financial fraud, impersonation, non-consensual media, or illegal content.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
+          <span>How do I appeal a Caution Notice or Account Suspension?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-5" class="faq-answer">Email our Trust & Safety Appeals Desk at yash1717bullet@gmail.com with your @username handle and a brief explanation. Every appeal is acknowledged within 24 hours and reviewed by a human reviewer within 7–15 days.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-6">
+          <span>How does Zero-Internet Offline Mesh Chat actually work?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-6" class="faq-answer">ConnectFlow uses your phone's built-in Bluetooth and Wi-Fi Direct radios to discover nearby ConnectFlow devices and pass encrypted packets directly—and across up to 4 intermediate hops—with zero SIM signal or internet router required.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-7">
+          <span>How do Disposable Burner Chat Codes protect my privacy?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-7" class="faq-answer">Generating a Burner Code (CF-TEMP-XXXX) creates an isolated 24-hour or single-use chat under a temporary Guest alias without exposing your phone number or real @username. Tapping 'Burn Chat Now' deletes the conversation for both participants.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-8">
+          <span>What is the Dynamic Forensic Screen Watermark?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-8" class="faq-answer">When Protected Mode is enabled, ConnectFlow blocks screenshots and overlays a faint diagonal pattern displaying the viewer's @username and timestamp—deterring anyone from photographing the screen with a second phone.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-9">
+          <span>Do I need to share my phone number to add friends?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-9" class="faq-answer">No. You can share your unique @username handle or a temporary Burner Code, and set your Phone Number Visibility to 'Nobody' inside Privacy Settings.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-10">
+          <span>Are AI features like Voice TL;DR and 'Ask My Chats' mandatory?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-10" class="faq-answer">No—every cloud-assisted AI feature is 100% opt-in. You can disable cloud AI completely in Settings. When enabled, emails, phone numbers, and exact coordinates are scrubbed on-device before processing.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-11">
+          <span>How does ConnectFlow comply with India's DPDP Act 2023 & IT Rules 2021?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-11" class="faq-answer">ConnectFlow provides standalone itemised privacy notices, supports all 5 Data Principal rights (Access, Correction, Erasure, Grievance Redressal, and Right to Nominate), maintains 24-hour grievance acknowledgment and 15-day resolution SLAs, and follows 72-hour breach reporting protocols.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-12">
+          <span>How can I back up my chats or move to a new phone?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-12" class="faq-answer">Open Settings → Storage & Data → Export Encrypted Backup to generate a password-protected AES-256-GCM .cfbackup archive directly on your device storage, or link up to 4 companion devices simultaneously.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-13">
+          <span>How do I permanently delete my ConnectFlow account and data?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-13" class="faq-answer">Open Settings → Account & Identity → Delete Account for instant erasure, or email yash1717bullet@gmail.com from your registered email if you have already uninstalled the app.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-14">
+          <span>Does ConnectFlow work smoothly on mid-range Android phones?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-14" class="faq-answer">Yes. ConnectFlow uses a local-first Room SQLite database, off-main-thread decryption, downsampled RGB_565 WebP LRU bitmap caches, and lifecycle-paused network listeners to deliver smooth 60/120 FPS performance and low battery consumption.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-15">
+          <span>What is the Emergency Wipe PIN?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-15" class="faq-answer">Alongside your Biometric Vault PIN and Decoy PIN, you can configure an optional Emergency Wipe PIN. Entering it on the Vault lock screen silently wipes local locked chats, drafts, and media caches while opening a clean empty vault.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-16">
+          <span>Can I use ConnectFlow for study groups and creator communities?</span>
+          <span class="faq-chevron" aria-hidden="true">+</span>
+        </button>
+        <div id="faq-ans-16" class="faq-answer">Absolutely. You can run up to 50-member encrypted groups with Split-Bill, RSVP, and Trivia Quiz mini-apps, launch Drop-In Audio Spaces, and operate VIP Pass-gated Broadcast Channels with reach and engagement analytics.</div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         DOWNLOAD & PLAY STORE / APP STORE LAUNCH ROADMAP BANNER
+         ======================================================================= -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <div class="eyebrow-pill" style="background:rgba(16,185,129,0.2);border-color:rgba(52,211,153,0.4);color:#34D399;">
+              Official Direct Android Release • v26.2
+            </div>
+            <h2>Start using ConnectFlow today. Help launch it on Play Store &amp; App Store.</h2>
+            <p>
+              ConnectFlow is available now as a direct signed Android release while we expand server capacity and complete official app store onboarding. Every download, share, and piece of feedback helps bring ConnectFlow to Google Play Store and Apple App Store soon.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button class="btn-blue-install" type="button" onclick="openInstallModal()" style="padding:13px 25px;font-size:15px;">
+                Install ConnectFlow for Android
+              </button>
+              <button class="btn-secondary" type="button" onclick="openReader('roadmap')" style="padding:13px 22px;font-size:15px;">
+                View Store Launch Roadmap
+              </button>
+            </div>
+          </div>
+
+          <div class="store-badges">
+            <div class="store-status-card">
+              <div>
+                <div style="font-weight:850;font-size:15px;">Android Official Direct APK (v26.2)</div>
+                <div style="font-size:12px;color:#94A3B8;">Android 9.0+ • Double Ratchet E2EE • Offline Mesh</div>
+              </div>
+              <span class="status-live">LIVE NOW</span>
+            </div>
+            <div class="store-status-card">
+              <div>
+                <div style="font-weight:850;font-size:15px;">Google Play Store</div>
+                <div style="font-size:12px;color:#94A3B8;">Publishing soon with community support</div>
+              </div>
+              <span class="status-soon">COMING SOON</span>
+            </div>
+            <div class="store-status-card">
+              <div>
+                <div style="font-weight:850;font-size:15px;">Apple App Store (iOS)</div>
+                <div style="font-size:12px;color:#94A3B8;">Scheduled following Play Store release</div>
+              </div>
+              <span class="status-soon">COMING SOON</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       PRODUCTION MEGA FOOTER (ALL POLICIES OPEN INSTANTLY IN-PAGE + STANDALONE)
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#top" class="brand-link" style="margin-bottom:12px;">
+            <div class="app-icon-badge" style="width:32px;height:32px;border-radius:9px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M5 7.5C5 5.84 6.34 4.5 8 4.5H15C18.31 4.5 21 7.19 21 10.5C21 13.81 18.31 16.5 15 16.5H11L7.5 19.5V16.5H7C5.9 16.5 5 15.6 5 14.5V7.5Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span>ConnectFlow</span>
+          </a>
+          <p style="font-size:13.5px;color:var(--text-secondary);max-width:290px;margin-bottom:14px;">
+            Private, unhurried communication built with Double Ratchet encryption, anti-leak screen shields, and zero-internet offline mesh.
+          </p>
+          <p style="font-size:12.5px;color:var(--text-muted);">
+            <strong>Privacy &amp; Grievance Desk:</strong><br/>
+            <a href="mailto:yash1717bullet@gmail.com" style="color:var(--emerald-dark);font-weight:700;">yash1717bullet@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" type="button" onclick="openInstallModal()">Download Android APK</button></li>
+            <li><a href="#features">All 24 Features</a></li>
+            <li><a href="#compare">Compare Messengers</a></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('roadmap')">Play Store &amp; App Store Roadmap</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Privacy &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" type="button" onclick="openReader('privacy')">Privacy Policy (DPDP &amp; GDPR)</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('terms')">Terms of Usage</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('cookies')">Local Storage &amp; Zero-Cookie Policy</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('ai_policy')">AI Transparency &amp; PII Redaction</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Safety &amp; Compliance</h4>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" type="button" onclick="openReader('safety')">Account Safety &amp; Ban Policy</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('guidelines')">Community Guidelines</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('security')">Encryption &amp; Security Whitepaper</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('compliance')">Government &amp; Regulatory Center</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>User Rights &amp; Help</h4>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" type="button" onclick="openReader('deletion')">Delete Account &amp; Data Guide</button></li>
+            <li><button class="footer-link-btn" type="button" onclick="openReader('contact')">Grievance Officer &amp; Ban Appeals</button></li>
+            <li><a href="./privacy-policy.html">Standalone Privacy URL</a></li>
+            <li><a href="https://github.com/Abhi-docha/Connector" target="_blank" rel="noopener noreferrer">Official GitHub Releases</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-compliance-strip">
+        <span><strong>Regulatory Readiness:</strong> India DPDP Act 2023 &amp; DPDP Rules 2025 • IT Act 2000 &amp; IT Rules 2021 • EU/UK GDPR • CCPA/CPRA</span>
+        <span><strong>Grievance SLA:</strong> 24-Hour Acknowledgment • 15-Day Resolution (24h Urgent Safety)</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ConnectFlow. All rights reserved. Built with privacy by default.</span>
+        <span>All footer policies open instantaneously inside this page • Zero external tracking scripts</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       IN-PAGE APP INSTALL & STORE LAUNCH MODAL
+       ========================================================================= -->
+  <div id="installModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="reader-modal" style="max-width:580px;">
+      <div class="reader-top">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <div class="app-icon-badge" style="width:38px;height:38px;border-radius:11px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path d="M5 7.5C5 5.84 6.34 4.5 8 4.5H15C18.31 4.5 21 7.19 21 10.5C21 13.81 18.31 16.5 15 16.5H11L7.5 19.5V16.5H7C5.9 16.5 5 15.6 5 14.5V7.5Z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="installModalTitle" style="font-size:18px;font-weight:850;">Install ConnectFlow</h3>
+            <div style="font-size:12px;color:var(--text-muted);">Official Direct Android Release • v26.2</div>
+          </div>
+        </div>
+        <button type="button" class="btn-icon-circle" onclick="closeModal('installModalBackdrop')" aria-label="Close install dialog">&times;</button>
+      </div>
+
+      <div class="reader-body" style="padding:24px;">
+        <div class="callout-box callout-info" style="margin-top:0;">
+          <strong>Play Store &amp; App Store Availability Notice:</strong><br/>
+          ConnectFlow is not listed on Google Play Store or Apple App Store yet. We are releasing directly to early supporters first—<strong>with your support and feedback, we will publish officially on Google Play Store and Apple App Store soon.</strong>
+        </div>
+
+        <h4>Step 1: Download Official Android Release</h4>
+        <p style="font-size:13.8px;">Download the latest verified Android build from our official release hub, or install this web app shortcut directly to your home screen:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+          <a href="https://github.com/Abhi-docha/Connector/actions" target="_blank" rel="noopener noreferrer" class="btn-blue-install" style="padding:11px 20px;">
+            Download Android APK (Official)
+          </a>
+          <button id="pwaNativeInstallBtn" type="button" class="btn-secondary" onclick="triggerPwaPrompt()" style="display:none;">
+            Install Web App Shortcut
+          </button>
+        </div>
+
+        <h4>Step 2: Quick 3-Step Installation on Android</h4>
+        <ol style="font-size:13.8px;">
+          <li>Download the <code>ConnectFlow-APK</code> package and extract <code>app-debug.apk</code>.</li>
+          <li>Tap the APK file and enable <strong>"Install unknown apps"</strong> for your browser or Files app if prompted.</li>
+          <li>Open <strong>ConnectFlow</strong>, sign in securely with Google or Phone OTP, and grant runtime permissions as needed.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       IN-PAGE UNIFIED 11-DOCUMENT LEGAL, PRIVACY, TERMS & COMPLIANCE DRAWER
+       ========================================================================= -->
+  <div id="legalModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalReaderTitle">
+    <div class="reader-modal">
+      <div class="reader-top">
+        <div>
+          <h3 id="legalReaderTitle" style="font-size:18px;font-weight:850;">ConnectFlow Legal, Privacy &amp; Safety Center</h3>
+          <div id="legalReaderMeta" style="font-size:12px;color:var(--text-muted);">Last Updated: December 6, 2026 • Opens directly in-page</div>
+        </div>
+        <div class="reader-toolbar">
+          <a id="legalStandaloneLink" href="./privacy-policy.html" class="demo-chip" style="text-decoration:none;">Open Direct URL ↗</a>
+          <button type="button" class="demo-chip" onclick="window.print()">Print / Save PDF</button>
+          <button type="button" class="btn-icon-circle" onclick="closeModal('legalModalBackdrop')" aria-label="Close legal reader">&times;</button>
+        </div>
+      </div>
+
+      <div class="reader-tabs" role="tablist" aria-label="Legal Documents">
+        <button type="button" class="reader-tab-btn active" data-doc="privacy" onclick="switchReaderDoc('privacy')">Privacy Policy</button>
+        <button type="button" class="reader-tab-btn" data-doc="terms" onclick="switchReaderDoc('terms')">Terms of Usage</button>
+        <button type="button" class="reader-tab-btn" data-doc="safety" onclick="switchReaderDoc('safety')">Account Safety &amp; Ban Policy</button>
+        <button type="button" class="reader-tab-btn" data-doc="guidelines" onclick="switchReaderDoc('guidelines')">Community Guidelines</button>
+        <button type="button" class="reader-tab-btn" data-doc="security" onclick="switchReaderDoc('security')">Encryption Whitepaper</button>
+        <button type="button" class="reader-tab-btn" data-doc="compliance" onclick="switchReaderDoc('compliance')">Gov &amp; Regulatory</button>
+        <button type="button" class="reader-tab-btn" data-doc="deletion" onclick="switchReaderDoc('deletion')">Account Deletion</button>
+        <button type="button" class="reader-tab-btn" data-doc="ai_policy" onclick="switchReaderDoc('ai_policy')">AI Redaction Policy</button>
+        <button type="button" class="reader-tab-btn" data-doc="roadmap" onclick="switchReaderDoc('roadmap')">Store Roadmap</button>
+        <button type="button" class="reader-tab-btn" data-doc="cookies" onclick="switchReaderDoc('cookies')">Zero-Cookie Policy</button>
+        <button type="button" class="reader-tab-btn" data-doc="contact" onclick="switchReaderDoc('contact')">Grievance &amp; Appeals</button>
+      </div>
+
+      <div class="reader-body" id="readerContentArea"></div>
+    </div>
+  </div>
+
+  <script src="./legal-content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
