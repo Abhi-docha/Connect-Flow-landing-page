@@ -1,0 +1,5 @@
+Contact: mailto:yash1717bullet@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://abhi-docha.github.io/connectflow-web/.well-known/security.txt
+Policy: https://abhi-docha.github.io/connectflow-web/security-whitepaper.html
